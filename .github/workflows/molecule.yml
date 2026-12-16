@@ -28,8 +28,8 @@ jobs:
           - {image: "amazonlinux:2023", java_version: "latest"}
           - {image: "amazonlinux:2023", java_version: "17"}
           - {image: "amazonlinux:2023", java_version: "11"}
-          - {image: "fedora:43", java_version: "latest"}
-          - {image: "fedora:43", java_version: "17"}
+          - {image: "fedora:45", java_version: "latest"}
+          - {image: "fedora:45", java_version: "17"}
           - {image: "debian:13", java_version: "latest"}
           - {image: "debian:13", java_version: "17"}
           - {image: "debian:13", java_version: "11"}
@@ -53,12 +53,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
-      - name: Set up Python 3.13
-        uses: actions/setup-python@v6
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.13'
+          python-version: '3.14'
 
       - name: Install Molecule
         run: |
