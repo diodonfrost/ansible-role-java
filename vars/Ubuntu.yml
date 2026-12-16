@@ -1,30 +1,18 @@
 ---
 # Define java version to use
-openjre_package: '{%- if java_version == "latest" and ansible_distribution_major_version|int >= 22 -%}
-                     openjdk-19-jre
-                  {%- elif java_version == "latest" and ansible_distribution_major_version|int >= 20 -%}
-                     openjdk-17-jre
-                  {%- elif java_version == "latest" and ansible_distribution_major_version|int >= 18 -%}
-                     openjdk-11-jre
-                  {%- elif java_version == "latest" and ansible_distribution_major_version|int >= 16 -%}
-                     openjdk-9-jre
-                  {%- elif java_version == "latest" and ansible_distribution_major_version|int >= 12 -%}
-                     openjdk-7-jre
-                  {%- else -%}
-                     openjdk-{{ java_version }}-jre
-                  {%- endif -%}'
+_java_latest_version: '{%- if ansible_distribution_major_version | int >= 24 -%}
+                          25
+                       {%- elif ansible_distribution_major_version | int >= 22 -%}
+                          21
+                       {%- elif ansible_distribution_major_version | int >= 20 -%}
+                          17
+                       {%- elif ansible_distribution_major_version | int >= 18 -%}
+                          11
+                       {%- else -%}
+                          8
+                       {%- endif -%}'
 
-# Define java version to use
-openjdk_package: '{%- if java_version == "latest" and ansible_distribution_major_version|int >= 22 -%}
-                     openjdk-19-jdk
-                  {%- elif java_version == "latest" and ansible_distribution_major_version|int >= 20 -%}
-                     openjdk-17-jdk
-                  {%- elif java_version == "latest" and ansible_distribution_major_version|int >= 18 -%}
-                     openjdk-11-jdk
-                  {%- elif java_version == "latest" and ansible_distribution_major_version|int >= 16 -%}
-                     openjdk-9-jdk
-                  {%- elif java_version == "latest" and ansible_distribution_major_version|int >= 12 -%}
-                     openjdk-7-jdk
-                  {%- else -%}
-                     openjdk-{{ java_version }}-jdk
-                  {%- endif -%}'
+_java_version: "{{ _java_latest_version if java_version == 'latest' else java_version }}"
+
+openjre_package: "openjdk-{{ _java_version }}-jre"
+openjdk_package: "openjdk-{{ _java_version }}-jdk"

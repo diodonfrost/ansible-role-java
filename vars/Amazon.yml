@@ -1,12 +1,15 @@
 ---
-openjre_package: '{%- if java_version == "latest" -%}
-                     java-17-amazon-corretto
+# Define java version to use
+_java_version: "{{ '25' if java_version == 'latest' else java_version }}"
+
+openjre_package: '{%- if _java_version | int <= 8 -%}
+                     java-1.{{ _java_version }}.0-amazon-corretto
                   {%- else -%}
-                     java-{{ java_version }}-amazon-corretto
+                     java-{{ _java_version }}-amazon-corretto
                   {%- endif -%}'
 
-openjdk_package: '{%- if java_version == "latest" -%}
-                     java-17-amazon-corretto
+openjdk_package: '{%- if _java_version | int <= 8 -%}
+                     java-1.{{ _java_version }}.0-amazon-corretto-devel
                   {%- else -%}
-                     java-{{ java_version }}-amazon-corretto
+                     java-{{ _java_version }}-amazon-corretto-devel
                   {%- endif -%}'

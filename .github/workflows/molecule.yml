@@ -17,25 +17,20 @@ jobs:
       matrix:
         molecule:
           - {image: "almalinux:10", java_version: "latest"}
-          - {image: "almalinux:10", java_version: "17"}
-          - {image: "almalinux:10", java_version: "11"}
+          - {image: "almalinux:10", java_version: "21"}
           - {image: "rockylinux:9", java_version: "latest"}
           - {image: "rockylinux:9", java_version: "17"}
           - {image: "rockylinux:9", java_version: "11"}
           - {image: "oraclelinux:10", java_version: "latest"}
-          - {image: "oraclelinux:10", java_version: "17"}
-          - {image: "oraclelinux:10", java_version: "11"}
+          - {image: "oraclelinux:10", java_version: "21"}
           - {image: "amazonlinux:2023", java_version: "latest"}
           - {image: "amazonlinux:2023", java_version: "17"}
           - {image: "amazonlinux:2023", java_version: "11"}
           - {image: "fedora:45", java_version: "latest"}
-          - {image: "fedora:45", java_version: "17"}
+          - {image: "fedora:45", java_version: "25"}
           - {image: "debian:13", java_version: "latest"}
-          - {image: "debian:13", java_version: "17"}
-          - {image: "debian:13", java_version: "11"}
+          - {image: "debian:13", java_version: "21"}
           - {image: "debian:12", java_version: "latest"}
-          - {image: "debian:12", java_version: "17"}
-          - {image: "debian:12", java_version: "11"}
           - {image: "ubuntu:26.04", java_version: "latest"}
           - {image: "ubuntu:26.04", java_version: "17"}
           - {image: "ubuntu:26.04", java_version: "11"}
@@ -43,7 +38,7 @@ jobs:
           - {image: "ubuntu:24.04", java_version: "17"}
           - {image: "ubuntu:24.04", java_version: "11"}
           - {image: "opensuse:16.0", java_version: "latest"}
-          - {image: "opensuse:16.0", java_version: "11"}
+          - {image: "opensuse:16.0", java_version: "21"}
           - {image: "archlinux:latest", java_version: "latest"}
           - {image: "archlinux:latest", java_version: "17"}
           - {image: "archlinux:latest", java_version: "11"}

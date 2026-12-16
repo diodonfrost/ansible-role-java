@@ -3,3 +3,5 @@
   hosts: all
   roles:
     - role: diodonfrost.java
+      vars:
+        java_version: "{{ lookup('ansible.builtin.env', 'java_version') | default('latest', true) }}"

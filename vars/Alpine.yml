@@ -1,16 +1,19 @@
 ---
-openjre_package: '{%- if java_version == "latest" -%}
-                     openjdk16-jre-headless
-                  {%- elif java_version|int <= 8 -%}
-                     openjdk{{ java_version }}-jre-base
+# Define java version to use
+_java_latest_version: '{%- if ansible_distribution_version is version("3.23", ">=") -%}
+                          25
+                       {%- elif ansible_distribution_version is version("3.19", ">=") -%}
+                          21
+                       {%- else -%}
+                          17
+                       {%- endif -%}'
+
+_java_version: "{{ _java_latest_version if java_version == 'latest' else java_version }}"
+
+openjre_package: '{%- if _java_version | int <= 8 -%}
+                     openjdk{{ _java_version }}-jre-base
                   {%- else -%}
-                     openjdk{{ java_version }}-jre-headless
+                     openjdk{{ _java_version }}-jre-headless
                   {%- endif -%}'
 
-openjdk_package: '{%- if java_version == "latest" -%}
-                     openjdk16-jdk
-                  {%- elif java_version|int <= 8 -%}
-                     openjdk{{ java_version }}-jre-lib
-                  {%- else -%}
-                     openjdk{{ java_version }}-jdk
-                  {%- endif -%}'
+openjdk_package: "openjdk{{ _java_version }}-jdk"
