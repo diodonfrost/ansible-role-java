@@ -2,6 +2,7 @@
 # tasks file for install openjdk for Solaris
 
 - name: Solaris 11 | Install java
+  when: ansible_distribution_version|int >= 11
   block:
 
     - name: Solaris 11 | Install openjre
@@ -16,9 +17,8 @@
         state: present
       when: openjdk_install|bool
 
-  when: ansible_distribution_version|int >= 11
-
 - name: Solaris 10 | Install java
+  when: ansible_distribution_version|int < 11
   block:
 
     - name: Solaris 10 | Install openjre
@@ -38,5 +38,3 @@
         src: "/opt/csw/java/jre/jre{{ java_version }}/bin/java"
         dest: "/bin/java"
         state: link
-
-  when: ansible_distribution_version|int < 11
