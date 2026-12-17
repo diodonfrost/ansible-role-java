@@ -3,13 +3,13 @@
 
 - name: Debian | Update apt cache
   ansible.builtin.apt:
-    update_cache: yes
+    update_cache: true
   changed_when: false
   when: ansible_os_family == "Debian"
 
 - name: Archlinux | Update pacman cache
   community.general.pacman:
-    update_cache: yes
+    update_cache: true
   changed_when: false
   when: ansible_os_family == "Archlinux"
 

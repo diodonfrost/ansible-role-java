@@ -12,7 +12,7 @@
   community.general.homebrew_tap:
     name: AdoptOpenJDK/openjdk
     state: present
-  become: yes
+  become: true
   become_user: "{{ item }}"
   with_items: "{{ list_users.stdout_lines }}"
 
@@ -20,6 +20,6 @@
   community.general.homebrew_cask:
     name: "{{ openjdk_package }}"
     state: present
-  become: yes
+  become: true
   become_user: "{{ item }}"
   with_items: "{{ list_users.stdout_lines }}"
