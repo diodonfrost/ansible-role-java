@@ -1,4 +1,5 @@
 ---
-- hosts: localhost
+- name: Test java role
+  hosts: localhost
   roles:
     - diodonfrost.java
