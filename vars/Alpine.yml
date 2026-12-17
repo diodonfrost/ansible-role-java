@@ -1,8 +1,8 @@
 ---
 # Define java version to use
-_java_latest_version: '{%- if ansible_distribution_version is version("3.23", ">=") -%}
+_java_latest_version: '{%- if ansible_facts["distribution_version"] is version("3.23", ">=") -%}
                           25
-                       {%- elif ansible_distribution_version is version("3.19", ">=") -%}
+                       {%- elif ansible_facts["distribution_version"] is version("3.19", ">=") -%}
                           21
                        {%- else -%}
                           17

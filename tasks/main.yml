@@ -6,11 +6,11 @@
   vars:
     params:
       files:
-        - "{{ ansible_distribution }}.yml"
-        - "{{ ansible_os_family }}.yml"
+        - "{{ ansible_facts['distribution'] }}.yml"
+        - "{{ ansible_facts['os_family'] }}.yml"
         - main.yml
       paths:
         - 'vars'
 
 - name: Install openjdk
-  ansible.builtin.include_tasks: "openjdk/setup-{{ ansible_system }}.yml"
+  ansible.builtin.include_tasks: "openjdk/setup-{{ ansible_facts['system'] }}.yml"

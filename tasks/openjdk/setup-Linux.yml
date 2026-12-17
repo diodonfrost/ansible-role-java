@@ -5,23 +5,23 @@
   ansible.builtin.apt:
     update_cache: true
   changed_when: false
-  when: ansible_os_family == "Debian"
+  when: ansible_facts['os_family'] == "Debian"
 
 - name: Archlinux | Update pacman cache
   community.general.pacman:
     update_cache: true
   changed_when: false
-  when: ansible_os_family == "Archlinux"
+  when: ansible_facts['os_family'] == "Archlinux"
 
 - name: Suse | Update emerge cache
   ansible.builtin.command: zypper refresh
   changed_when: false
-  when: ansible_os_family == "Suse"
+  when: ansible_facts['os_family'] == "Suse"
 
 - name: Gentoo | Update emerge cache
   ansible.builtin.command: emerge-webrsync
   changed_when: false
-  when: ansible_os_family == "Gentoo"
+  when: ansible_facts['os_family'] == "Gentoo"
 
 - name: Linux | Install openjre
   ansible.builtin.package:

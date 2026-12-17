@@ -1,8 +1,8 @@
 ---
 # Define java version to use
-_java_latest_version: '{%- if ansible_distribution_major_version | int >= 9 -%}
+_java_latest_version: '{%- if ansible_facts["distribution_major_version"] | int >= 9 -%}
                           25
-                       {%- elif ansible_distribution_major_version | int >= 8 -%}
+                       {%- elif ansible_facts["distribution_major_version"] | int >= 8 -%}
                           21
                        {%- else -%}
                           8
