@@ -7,7 +7,7 @@ This role provide a compliance for install java on your target host.
 
 ## Requirements
 
-This role was developed using Ansible 2.8 Backwards compatibility is not guaranteed.
+This role requires ansible-core 2.19 or later.
 Use `ansible-galaxy install diodonfrost.java` to install the role on your system.
 
 ## Role Variables
